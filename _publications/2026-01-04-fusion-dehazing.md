@@ -22,3 +22,5 @@ excerpt: "A coupled fusion and dehazing framework for robust visible-infrared im
 ---
 
 This work studies how image fusion and dehazing can reinforce each other for robust visible-infrared perception in haze.
+
+{% include publication-links.html %}

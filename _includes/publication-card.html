@@ -69,7 +69,8 @@
       {% endif %}
     {% endif %}
 
-    {% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl %}
+    {% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}
+    {% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or scholar_count %}
       <div class="publication-card__links">
         {% if pub.projecturl %}
           <a href="{{ pub.projecturl }}"><i class="fas fa-globe" aria-hidden="true"></i>Project</a>
@@ -83,12 +84,7 @@
         {% if pub.huggingfaceurl %}
           <a href="{{ pub.huggingfaceurl }}"><i class="fas fa-database" aria-hidden="true"></i>{{ pub.huggingfacelabel | default: "Hugging Face" }}</a>
         {% endif %}
-        {% if pub.github_repo %}
-          {% assign encoded_repo = pub.github_repo | replace: "/", "%2F" %}
-          <a class="publication-card__stars" href="{{ pub.codeurl }}" aria-label="GitHub stars for {{ pub.github_repo }}">
-            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2F{{ encoded_repo }}&query=%24.stargazers_count&label=Stars&logo=github&style=social" alt="GitHub stars for {{ pub.github_repo }}">
-          </a>
-        {% endif %}
+        {% include publication-metrics.html %}
       </div>
     {% endif %}
   </div>

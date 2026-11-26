@@ -1,14 +1,12 @@
 {% assign pub = include.pub | default: page %}
+{% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}
 
-{% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl %}
+{% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or scholar_count %}
   <p class="publication__links">
     {% if pub.paperurl %}<a class="btn btn--small" href="{{ pub.paperurl }}">Paper</a>{% endif %}
     {% if pub.projecturl %}<a class="btn btn--small" href="{{ pub.projecturl }}">Project</a>{% endif %}
     {% if pub.codeurl %}<a class="btn btn--small" href="{{ pub.codeurl }}">Code</a>{% endif %}
     {% if pub.huggingfaceurl %}<a class="btn btn--small" href="{{ pub.huggingfaceurl }}">{{ pub.huggingfacelabel | default: "Hugging Face" }}</a>{% endif %}
-    {% if pub.github_repo %}
-      {% assign encoded_repo = pub.github_repo | replace: "/", "%2F" %}
-      <a href="{{ pub.codeurl }}" aria-label="GitHub stars for {{ pub.github_repo }}"><img class="publication__badge" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2F{{ encoded_repo }}&query=%24.stargazers_count&label=Stars&logo=github&style=social" alt="GitHub stars for {{ pub.github_repo }}"></a>
-    {% endif %}
+    {% include publication-metrics.html %}
   </p>
 {% endif %}

@@ -346,7 +346,8 @@ body {
   align-items: center;
 }
 
-.publication-card__links a {
+.publication-card__links a,
+.publication__links .publication-metric {
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
@@ -361,18 +362,18 @@ body {
   transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.publication-card__links a:hover {
+.publication-card__links a:hover,
+.publication__links .publication-metric:hover {
   color: var(--academic-accent-color);
   background: var(--academic-accent-soft);
 }
 
-.publication-card__stars {
-  padding: 0.12rem 0.36rem !important;
+.publication-metric span {
+  font-variant-numeric: tabular-nums;
 }
 
-.publication-card__stars img {
-  width: auto;
-  max-height: 1rem;
+.publication__links .publication-metric {
+  margin: 0 0.35em 0.4em 0;
 }
 
 .home-publications .publication-card {
