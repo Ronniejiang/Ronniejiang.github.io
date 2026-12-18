@@ -3,7 +3,7 @@ title: "Where Fusion Meets Dehazing: A Coupled Framework for Robust Visible-Infr
 collection: publications
 category: journal
 research_area: image_generation
-display_order: 104
+display_order: 12
 permalink: /publication/fusion-meets-dehazing
 date: 2026-01-04
 venue: "TIP"

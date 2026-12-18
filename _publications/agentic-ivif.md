@@ -3,7 +3,7 @@ title: "On the Shoulders of Experts: Training-Free Agentic Infrared–Visible Im
 collection: publications
 category: manuscript
 research_area: image_generation
-display_order: 106
+display_order: 10
 permalink: /publication/agentic-ivif
 thumbnail: "/images/publications/agentic-ivif.webp"
 authors: "Jing Li, HaoYang Wang, <strong>Chengjie Jiang</strong>, Junyi Yan, Yu Liu†"

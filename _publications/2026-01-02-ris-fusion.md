@@ -3,7 +3,7 @@ title: "RIS-FUSION: Rethinking Text-Driven Infrared and Visible Image Fusion Fro
 collection: publications
 category: conference
 research_area: image_generation
-display_order: 102
+display_order: 8
 permalink: /publication/ris-fusion
 date: 2026-01-02
 venue: "ICASSP"

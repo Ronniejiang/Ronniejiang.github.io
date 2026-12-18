@@ -3,7 +3,7 @@ title: "FGRoPE: Factorized Geometric Rotary Positional Encoding for Camera-Contr
 collection: publications
 category: manuscript
 research_area: image_generation
-display_order: 105
+display_order: 9
 permalink: /publication/fgrope
 thumbnail: "/images/publications/fgrope.webp"
 authors: "Yuchao Wang, <strong>Chengjie Jiang</strong>, Xianglong He, Xinpeng Qin, Chun Yuan†"

@@ -20,8 +20,16 @@ Research Interests
 Education
 ======
 
-- **Tsinghua University**, M.S. in Computer Technology, 2025 - present
-- **Central University of Finance and Economics**, B.S. in Computer Science and Technology, 2021 - 2025
+<ul class="education-list">
+  <li>
+    <span class="school-seal school-seal--thu"><img src="{{ '/images/tsinghua-seal.jpg' | relative_url }}" alt=""></span>
+    <div><strong>Tsinghua University</strong><br>M.S. in Computer Technology · 2025 – Present</div>
+  </li>
+  <li>
+    <span class="school-seal"><img src="{{ '/images/cufe-seal.jpg' | relative_url }}" alt=""></span>
+    <div><strong>Central University of Finance and Economics</strong><br>B.S. in Computer Science and Technology · 2021 – 2025</div>
+  </li>
+</ul>
 
 Publications
 ======
