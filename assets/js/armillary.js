@@ -11,14 +11,17 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const tau = PI * 2;
+  // The displayed publication year can differ from the manuscript date.
+  const years = [...new Set(Array.from(papers, p => p.dataset.year))].sort((a,b) => b-a);
+  const groups = years.map(year => Array.from(papers).filter(p => p.dataset.year === year));
   let visible = true, frame = 0, last = 0, time = 0;
   let hovering = false, focused = false;
   let x = 0, y = 0, targetX = 0, targetY = 0, scroll = 0;
 
   // Rotate a tilted circular orbit, then project it onto the cover.
-  function orbit(radius, tilt, angle, speed, divisions) {
+  function orbit(radius, tilt, angle, speed, divisions, response = 1) {
     const a = angle + time * speed + x * .42 + scroll * .65;
-    const b = tilt + y * .32 + x * sin(angle) * .28;
+    const b = tilt + (y * .32 + x * sin(angle) * .28) * response;
     const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
     function point(t, r = radius) {
       const u = r * cos(t), v = r * sin(t);
@@ -78,10 +81,14 @@
     ctx.clearRect(-240,-240,480,480);
     ctx.save();
     ctx.scale(1+scroll*.12,1+scroll*.12);
+    const tracks = groups.map((group,i) => {
+      const depth = i / Math.max(1,groups.length-1);
+      return orbit(198-94*depth,.28+.17*depth,-.5+.6*depth,.045,i ? 48 : 108,.35);
+    });
     const rings = [
-      orbit(198,.28,-.5,.045,108), orbit(186,1.21,.45,-.09,72),
+      ...tracks, orbit(186,1.21,.45,-.09,72),
       orbit(170,1.12,-.72,.11,0), orbit(149,.92,1.4,.16,0),
-      orbit(119,1.27,-.38,-.18,36), orbit(87,.7,1,.22,0)
+      orbit(119,1.27,-.38,-.18,36)
     ];
     for (const ring of rings) drawRing(ring,false);
     ctx.fillStyle = glow;
@@ -90,12 +97,15 @@
     for (const ring of rings) drawRing(ring,true);
     ctx.restore();
 
-    // Keep the targets evenly spaced on the outer ring so they never overlap.
-    papers.forEach((paper,i) => {
-      const [u,v] = rings[0].point(.5 + time*.065 + tau*i/papers.length);
-      const factor = (1+scroll*.12)*100/480;
-      paper.style.left = (50 + u*factor) + '%';
-      paper.style.top = (50 + v*factor) + '%';
+    // Stagger adjacent years and limit relative drift to preserve touch spacing.
+    const factor = (1+scroll*.12)*100/480;
+    groups.forEach((group,i) => {
+      const phase = .24 + time*.065 + (i%2 ? PI/group.length-.6+.19*sin(time*.34) : 0);
+      group.forEach((paper,j) => {
+        const [u,v] = tracks[i].point(phase + tau*j/group.length);
+        paper.style.left = (50 + u*factor) + '%';
+        paper.style.top = (50 + v*factor) + '%';
+      });
     });
   }
 

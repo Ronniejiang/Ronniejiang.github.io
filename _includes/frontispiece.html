@@ -6,7 +6,7 @@
       {% assign works = site.publications | sort: "display_order" %}
       {% for work in works %}
         {% if work.status == "Accepted" or work.status == "Published" or work.status == "Oral" %}
-          <button type="button" class="orbit-paper" aria-haspopup="dialog" aria-label="{{ work.venue_label | escape }} · {{ work.title | escape }}">
+          <button type="button" class="orbit-paper" data-year="{{ work.venue_label | split: ' ' | last | escape }}" aria-haspopup="dialog" aria-label="{{ work.venue_label | escape }} · {{ work.title | escape }}">
             <span>{{ work.title | split: ":" | first | truncate: 26 }} · {{ work.venue_label }}</span>
           </button>
           <template>
