@@ -1,9 +1,27 @@
 <header class="frontispiece">
   <div class="loggia" aria-hidden="true"></div>
-  <button class="armillary" type="button" aria-pressed="false" aria-label="Zoom armillary sphere" hidden>
-    <canvas aria-hidden="true"></canvas>
-    <span>Zoom in</span>
-  </button>
+  <div class="armillary" hidden>
+    <button class="orbit-zoom" type="button" aria-pressed="false" aria-label="Zoom armillary sphere"><span>Zoom in</span></button>
+    <div class="orbit-plane">
+      <canvas aria-hidden="true"></canvas>
+      {% assign works = site.publications | sort: "display_order" %}
+      {% for work in works %}
+        {% if work.status == "Accepted" or work.status == "Published" or work.status == "Oral" %}
+          <button type="button" class="orbit-paper" aria-haspopup="dialog" aria-label="{{ work.venue_label | escape }} · {{ work.title | escape }}">
+            <span>{{ work.title | split: ":" | first | truncate: 26 }} · {{ work.venue_label }}</span>
+          </button>
+          <template>
+            <p class="orbit-venue">{{ work.venue_label }}{% if work.highlight_label %} · {{ work.highlight_label }}{% endif %}</p>
+            <h2 id="orbit-title">{{ work.title }}</h2>
+            <p>{{ work.authors }}</p>
+            {% if work.thumbnail %}<img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title | escape }} figure">{% endif %}
+            <p>{{ work.excerpt }}</p>
+            <a href="{{ work.url | relative_url }}">View publication →</a>
+          </template>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
   <button class="motion-toggle" type="button" aria-label="Pause animation" hidden></button>
   <div class="inscription">
     <p class="imprint">CVML Lab <b>✦</b> Tsinghua University</p>
@@ -24,4 +42,8 @@
     </nav>
   </div>
 </header>
+<dialog class="orbit-dialog" aria-labelledby="orbit-title">
+  <form method="dialog"><button aria-label="Close publication" autofocus>×</button></form>
+  <div></div>
+</dialog>
 <script defer src="{{ '/assets/js/armillary.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

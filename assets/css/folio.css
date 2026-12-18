@@ -104,8 +104,78 @@ body {
   transition: width .7s, top .7s, left .7s;
   cursor: zoom-in;
 }
-.armillary canvas { display: block; width: 100%; height: 100%; pointer-events: none; transition: transform .7s; }
-.armillary:not([aria-pressed=true]) canvas { transform: scale(.9); }
+.orbit-zoom {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: inherit;
+  border-radius: inherit;
+}
+.orbit-plane { position: absolute; inset: 0; pointer-events: none; transition: transform .7s; }
+.armillary canvas { width: 100%; height: 100%; }
+.orbit-paper {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+.orbit-paper::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 29%, #fffde5, #ffdc82 28%, #b56c23 60%, #401d10 82%);
+  box-shadow: 0 0 0 1px #61390f, 0 0 0 4px #3d23097a, 0 0 0 5px #ffecb8, 0 0 16px #ffd77d;
+}
+.orbit-paper span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 180px;
+  background: #16241bf5;
+  color: #ffebbd;
+  border: 1px solid #d6b378;
+  font: 16px/1.35 var(--book);
+  padding: 6px 10px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.orbit-paper:is(:hover,:focus-visible) { z-index: 1; }
+.orbit-paper:is(:hover,:focus-visible)::before { transform: scale(1.32); }
+.orbit-paper:is(:hover,:focus-visible) span { visibility: visible; }
+@media (hover: none) {
+  .orbit-paper:hover:not(:focus-visible) span { visibility: hidden; }
+}
+.orbit-dialog {
+  width: min(92vw, 680px);
+  max-height: 86svh;
+  background: var(--paper);
+  color: var(--body-ink);
+  border: 1px solid var(--gold);
+  padding: clamp(20px,4vw,42px);
+  font: 16px/1.5 var(--book);
+  overscroll-behavior: contain;
+}
+.orbit-dialog::backdrop { background: #07100cba; }
+html:has(.orbit-dialog[open]) { overflow: hidden; }
+.orbit-dialog form { position: sticky; top: 0; float: right; margin: 0; }
+.orbit-dialog button { background: var(--paper); color: var(--ink); border: 1px solid var(--rule); font: 26px/1 var(--display); width: 38px; height: 38px; cursor: pointer; }
+.orbit-dialog .orbit-venue, .orbit-dialog a { color: var(--rubric); font-weight: bold; }
+.orbit-dialog h2 { margin: .6em 0; font: 400 clamp(23px,3vw,32px)/1.15 var(--display); color: var(--ink); }
+.orbit-dialog img { display: block; margin: 1em auto; max-height: 28svh; max-width: 100%; }
+.orbit-dialog img + p { margin-bottom: 1em; }
+.armillary:not(.enlarged) .orbit-plane { transform: scale(.9); }
 .motion-toggle {
   position: absolute;
   top: 18px;
@@ -135,7 +205,7 @@ body {
   border-left: 11px solid;
 }
 .frontispiece button[hidden] { display: none; }
-.armillary span {
+.orbit-zoom span {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -149,9 +219,9 @@ body {
   color: #ffe7b9;
   border: 1px solid #e3bf7b99;
 }
-.armillary:hover span, .armillary:focus-visible span { background: #77253b; }
-.armillary[aria-pressed=true] { cursor: zoom-out; width: min(47vw, 65svh, 610px); top: 46%; left: 74%; }
-.frontispiece:has(.armillary[aria-pressed=true]) .loggia { filter: brightness(.46); }
+.orbit-zoom:hover span, .orbit-zoom:focus-visible span { background: #77253b; }
+.armillary.enlarged { cursor: zoom-out; width: min(47vw, 65svh, 610px); top: 46%; left: 74%; }
+.frontispiece:has(.armillary.enlarged) .loggia { filter: brightness(.46); }
 @media (prefers-reduced-motion: no-preference) {
   .armillary { animation: reveal-instrument 1.6s ease-out both; }
   @keyframes reveal-instrument {
@@ -159,7 +229,7 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .armillary, .armillary canvas, .loggia { transition: none; }
+  .armillary, .orbit-plane, .loggia { transition: none; }
   .motion-toggle { display: none; }
 }
 .frontispiece::after {
@@ -327,13 +397,13 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
     padding: 100px 6vw 74px;
   }
   .frontispiece:has(.armillary:not([hidden])) { padding-top: calc(min(60vw, 260px) + 56px); }
-  .armillary, .armillary[aria-pressed=true] {
+  .armillary, .armillary.enlarged {
     width: min(60vw, 260px);
     left: 50%;
     top: calc(min(30vw, 130px) + 16px);
   }
-  .armillary span { font-size: 10px; }
-  .armillary:not([aria-pressed=true]) canvas { transform: scale(.78); }
+  .orbit-zoom span { font-size: 10px; }
+  .armillary:not(.enlarged) .orbit-plane { transform: scale(.78); }
   .loggia {
     background-position: 68% center;
     background-image: linear-gradient(0deg,#08110ded, #0c100dd4 40%,#0b110d16 95%), url('../../images/loggia.webp');

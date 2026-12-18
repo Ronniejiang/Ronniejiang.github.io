@@ -1,7 +1,10 @@
 (() => {
   const cover = document.querySelector('.frontispiece');
-  const button = cover.querySelector('.armillary');
-  const canvas = button.querySelector('canvas');
+  const instrument = cover.querySelector('.armillary');
+  const button = instrument.querySelector('.orbit-zoom');
+  const papers = instrument.querySelectorAll('.orbit-paper');
+  const dialog = document.querySelector('.orbit-dialog');
+  const canvas = instrument.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
@@ -11,6 +14,7 @@
   const { sin, cos, PI } = Math;
   const tau = PI * 2;
   let visible = true, enlarged = false, paused = false, frame = 0, last = 0, time = 0;
+  let hovering = false, focused = false;
   let x = 0, y = 0, targetX = 0, targetY = 0, scroll = 0;
 
   // Rotate a tilted circular orbit, then project it onto the cover.
@@ -22,7 +26,7 @@
       const u = r * cos(t), v = r * sin(t);
       return [u * ca - v * cb * sa, u * sa + v * cb * ca, v * sb];
     }
-    return { point, divisions, speed };
+    return { point, divisions };
   }
 
   function sphere([cx, cy], radius) {
@@ -34,7 +38,7 @@
     ctx.fill();
   }
 
-  function drawRing({ point, divisions, speed }, front) {
+  function drawRing({ point, divisions }, front) {
     const start = front ? 0 : PI;
     const path = new Path2D();
     for (let i = 0; i <= 96; i++) {
@@ -58,11 +62,9 @@
       ctx.lineWidth = 1;
       ctx.stroke();
     }
-    const p = point(time * speed * 5 + divisions + 1);
-    if ((p[2] >= 0) === front) sphere(p, divisions ? 6 : 4);
   }
 
-  button.hidden = pause.hidden = false;
+  instrument.hidden = pause.hidden = false;
   // Fixed drawing coordinates keep the engraving sharp during CSS zoom.
   canvas.width = canvas.height = Math.min(1100, Math.ceil(620 * devicePixelRatio));
   const scale = canvas.width / 480;
@@ -89,6 +91,14 @@
     sphere([0,0],26);
     for (const ring of rings) drawRing(ring,true);
     ctx.restore();
+
+    // Keep the targets evenly spaced on the outer ring so they never overlap.
+    papers.forEach((paper,i) => {
+      const [u,v] = rings[0].point(.5 + time*.065 + tau*i/papers.length);
+      const factor = (1+scroll*.12)*100/480;
+      paper.style.left = (50 + u*factor) + '%';
+      paper.style.top = (50 + v*factor) + '%';
+    });
   }
 
   function schedule() {
@@ -98,7 +108,7 @@
     frame = 0;
     const dt = Math.min((now-last)/1000,.05);
     last = now;
-    if (paused && !reduced.matches) return;
+    if (!reduced.matches && (paused || dialog.open || focused || hovering)) return;
     if (!reduced.matches) {
       time += dt;
       x += (targetX-x)*(1-Math.exp(-5*dt));
@@ -127,11 +137,29 @@
   }
   function toggle() {
     enlarged = !enlarged;
+    instrument.classList.toggle('enlarged',enlarged);
     button.setAttribute('aria-pressed',String(enlarged));
     button.querySelector('span').textContent = enlarged ? 'Zoom out' : 'Zoom in';
     schedule();
   }
   button.addEventListener('click',toggle);
+  for (const paper of papers) {
+    paper.addEventListener('pointerenter', e => { hovering = e.pointerType === 'mouse'; });
+    paper.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    paper.addEventListener('focus', () => { focused = paper.matches(':focus-visible'); });
+    paper.addEventListener('blur', () => { focused = false; schedule(); });
+    paper.addEventListener('click', () => {
+      dialog.querySelector('div').replaceChildren(paper.nextElementSibling.content.cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  }
+  dialog.addEventListener('close', schedule);
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
   pause.addEventListener('click', () => {
     paused = !paused;
     pause.classList.toggle('paused',paused);
@@ -148,5 +176,6 @@
     measure();
     schedule();
   }).observe(cover);
+  paint();
   schedule();
 })();
