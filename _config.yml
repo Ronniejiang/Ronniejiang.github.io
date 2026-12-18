@@ -23,7 +23,7 @@ repository               : "Ronniejiang/Ronniejiang.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "portrait.webp"
+  avatar           : "portrait-seaside.webp"
   name             : "Chengjie Jiang（蒋铖杰）"
   pronouns         : # example: "she/her"  
   bio              : "Master's student at Tsinghua University"
