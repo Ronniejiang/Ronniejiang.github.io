@@ -112,7 +112,7 @@ body {
 .inscription nav a:is(:hover,:focus-visible) { background: #77253b; color: #fff4df; box-shadow: none; }
 
 /* Reading pages */
-#main { max-width: 1250px; margin: 2.5rem auto 4rem; }
+#main { max-width: 1600px; margin: 2.5rem auto 4rem; }
 .sidebar .author__avatar img {
   width: 100%;
   max-width: 100%;
@@ -135,7 +135,6 @@ body {
   border: 0;
   font: 400 clamp(32px,3.1vw,50px)/1.13 var(--display);
   letter-spacing: -.02em;
-  max-width: 900px;
 }
 .page__title::after, .page__content > h1::after {
   content: '❧';
@@ -213,7 +212,7 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
 .award-icon { font-size: 0; }
 .award-icon::before { content: '✧'; color: var(--gold); font-size: 1.1rem; }
 @media (min-width: 925px) {
-  #main { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 4vw; }
+  #main { display: grid; grid-template-columns: clamp(200px,18vw,240px) minmax(0,1fr); gap: min(4vw,64px); }
   #main::before, #main::after { display: none; }
   #main .sidebar {
     position: sticky;
@@ -226,7 +225,7 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
     padding: 10px 16px 1rem 8px !important;
     border-right: 1px solid var(--rule);
   }
-  #main .page { width: 100%; padding: 0; min-width: 0; }
+  #main .page, #main .archive { width: 100%; padding: 0; min-width: 0; }
   #main .page:only-child { grid-column: 1/-1; }
 }
 @media (max-width: 924px) {
