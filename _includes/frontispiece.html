@@ -1,4 +1,10 @@
 <header class="frontispiece">
+  <div class="loggia" aria-hidden="true"></div>
+  <button class="armillary" type="button" aria-pressed="false" aria-label="Zoom armillary sphere" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <span>Zoom in</span>
+  </button>
+  <button class="motion-toggle" type="button" aria-label="Pause animation" hidden></button>
   <div class="inscription">
     <p class="imprint">CVML Lab <b>✦</b> Tsinghua University</p>
     <h1>Chengjie<br><em>Jiang</em> <span lang="zh" class="name-kai">蒋铖杰</span></h1>
@@ -18,3 +24,4 @@
     </nav>
   </div>
 </header>
+<script defer src="{{ '/assets/js/armillary.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

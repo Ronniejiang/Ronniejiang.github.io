@@ -70,8 +70,9 @@ body {
 .greedy-nav .masthead__menu-item.selected a { border-width: 1px; }
 #theme-toggle a { color: #eed4a5; }
 .frontispiece {
-  background: linear-gradient(90deg,#08100cd6, #12100b52 39%, transparent 66%),
-              url('../../images/loggia.webp') center 63% / cover no-repeat #182119;
+  background: #182119;
+  overflow: hidden;
+  isolation: isolate;
   position: relative;
   display: flex;
   align-items: center;
@@ -79,6 +80,87 @@ body {
   padding: 65px 8vw 92px;
   color: #fff4df;
   text-shadow: 0 2px 14px #130d06aa;
+}
+.loggia {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,#08100cd6, #12100b52 39%, transparent 66%),
+              url('../../images/loggia.webp') center 63% / cover no-repeat;
+  transform-origin: 75% 42%;
+  transition: filter .7s;
+}
+.armillary {
+  position: absolute;
+  left: 75%;
+  top: 43%;
+  width: min(38vw, 58svh, 540px);
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width .7s, top .7s, left .7s;
+  cursor: zoom-in;
+}
+.armillary canvas { display: block; width: 100%; height: 100%; pointer-events: none; transition: transform .7s; }
+.armillary:not([aria-pressed=true]) canvas { transform: scale(.9); }
+.motion-toggle {
+  position: absolute;
+  top: 18px;
+  right: 3vw;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffe7b99c;
+  border-radius: 50%;
+  background: #10190f99;
+  color: #ffe7b9;
+  cursor: pointer;
+}
+.motion-toggle::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 10px;
+  height: 13px;
+  border-inline: 3px solid;
+  box-sizing: border-box;
+}
+.motion-toggle.paused::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 11px solid;
+}
+.frontispiece button[hidden] { display: none; }
+.armillary span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  white-space: nowrap;
+  padding: .55em 1em;
+  font: 12px var(--display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: #10190fd9;
+  color: #ffe7b9;
+  border: 1px solid #e3bf7b99;
+}
+.armillary:hover span, .armillary:focus-visible span { background: #77253b; }
+.armillary[aria-pressed=true] { cursor: zoom-out; width: min(47vw, 65svh, 610px); top: 46%; left: 74%; }
+.frontispiece:has(.armillary[aria-pressed=true]) .loggia { filter: brightness(.46); }
+@media (prefers-reduced-motion: no-preference) {
+  .armillary { animation: reveal-instrument 1.6s ease-out both; }
+  @keyframes reveal-instrument {
+    from { opacity: 0; transform: translate(-50%,-45%) scale(.76); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armillary, .armillary canvas, .loggia { transition: none; }
+  .motion-toggle { display: none; }
 }
 .frontispiece::after {
   content: "";
@@ -243,6 +325,16 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
     min-height: 76svh;
     align-items: end;
     padding: 100px 6vw 74px;
+  }
+  .frontispiece:has(.armillary:not([hidden])) { padding-top: calc(min(60vw, 260px) + 56px); }
+  .armillary, .armillary[aria-pressed=true] {
+    width: min(60vw, 260px);
+    left: 50%;
+    top: calc(min(30vw, 130px) + 16px);
+  }
+  .armillary span { font-size: 10px; }
+  .armillary:not([aria-pressed=true]) canvas { transform: scale(.78); }
+  .loggia {
     background-position: 68% center;
     background-image: linear-gradient(0deg,#08110ded, #0c100dd4 40%,#0b110d16 95%), url('../../images/loggia.webp');
   }
