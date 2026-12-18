@@ -19,36 +19,15 @@
     {% unless pub.thumbnail %}
       <p class="publication-card__excerpt">{{ pub.excerpt }}</p>
     {% endunless %}
-    {% if compact %}
-      <div class="publication-card__chips" aria-label="Publication tags">
-        {% unless pub.hide_venue_badge %}
-          {% if pub.venue_label %}
-            <span class="publication-card__venue">{{ pub.venue_label }}</span>
-          {% elsif pub.venue %}
-            <span class="publication-card__venue">{{ pub.venue }}</span>
-          {% endif %}
-        {% endunless %}
-        {% if pub.highlight_label %}
-          <span class="publication-card__highlight">{{ pub.highlight_label }}</span>
-        {% endif %}
-        {% if pub.neutral_label %}
-          <span class="publication-card__neutral">{{ pub.neutral_label }}</span>
-        {% endif %}
-        {% if pub.tags %}
-          {% for tag in pub.tags %}
-            <span class="publication-card__tag">{{ tag }}</span>
-          {% endfor %}
-        {% endif %}
-      </div>
-    {% else %}
+    {% assign venue = pub.venue_label | default: pub.venue %}
+    {% if pub.hide_venue_badge %}
+      {% assign venue = nil %}
+    {% endif %}
+    {% if venue or pub.highlight_label or pub.neutral_label %}
       <div class="publication-card__meta">
-        {% unless pub.hide_venue_badge %}
-          {% if pub.venue_label %}
-            <span class="publication-card__venue">{{ pub.venue_label }}</span>
-          {% elsif pub.venue %}
-            <span class="publication-card__venue">{{ pub.venue }}</span>
-          {% endif %}
-        {% endunless %}
+        {% if venue %}
+          <span class="publication-card__venue">{{ venue }}</span>
+        {% endif %}
         {% if pub.highlight_label %}
           <span class="publication-card__highlight">{{ pub.highlight_label }}</span>
         {% endif %}
@@ -56,18 +35,18 @@
           <span class="publication-card__neutral">{{ pub.neutral_label }}</span>
         {% endif %}
       </div>
+    {% endif %}
 
-      {% if pub.excerpt and pub.thumbnail %}
-        <p class="publication-card__excerpt">{{ pub.excerpt }}</p>
-      {% endif %}
+    {% if pub.tags.size > 0 %}
+      <div class="publication-card__tags" aria-label="Publication tags">
+        {% for tag in pub.tags %}
+          <span>{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-      {% if pub.tags %}
-        <div class="publication-card__tags" aria-label="Publication tags">
-          {% for tag in pub.tags %}
-            <span>{{ tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
+    {% if pub.excerpt and pub.thumbnail and compact != true %}
+      <p class="publication-card__excerpt">{{ pub.excerpt }}</p>
     {% endif %}
 
     {% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}

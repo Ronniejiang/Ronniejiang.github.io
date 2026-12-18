@@ -313,16 +313,7 @@ body {
   margin: 0 0 0.62rem;
 }
 
-.publication-card__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.28rem;
-  align-items: center;
-  margin: 0 0 0.62rem;
-}
-
-.publication-card__tags span,
-.publication-card__tag {
+.publication-card__tags span {
   display: inline-flex;
   align-items: center;
   min-height: 1.2rem;

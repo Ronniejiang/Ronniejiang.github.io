@@ -13,9 +13,9 @@ Research Interests
 ======
 
 - Multimodal large language models
+- Remote sensing understanding and reasoning
 - Controllable video generation and world models
 - Multimodal Image Fusion
-- Remote sensing understanding and reasoning
 
 Education
 ======

@@ -187,7 +187,7 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
 .sidebar .author__bio, .sidebar .author__urls a, .sidebar li { font-size: max(.81rem,15px); }
 .publication-card__authors { margin: .45em 0; }
 .publication-card__venue, .publication-card__neutral, .publication-card__highlight,
-.publication-card__tag, .publication-card__tags span {
+.publication-card__tags span {
   background: transparent;
   color: var(--muted);
   border: 0;
