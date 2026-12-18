@@ -9,5 +9,8 @@ main:
   - title: "Awards"
     url: /awards/
 
+  - title: "Blog"
+    url: /blog/
+
   - title: "CV"
     url: /cv/
