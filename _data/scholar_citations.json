@@ -4,38 +4,44 @@
     "/publication/embrace-3k": {
       "count": 10,
       "estimated": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:ldfaerwXgEUC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=5608078021631331567",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     },
     "/publication/grasp": {
-      "count": 9,
+      "count": 10,
       "estimated": true,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:O3NaXMp0MMsC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=3410130317242835892,8300398239431390549",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     },
     "/publication/zoom-search": {
-      "count": 20,
+      "count": 22,
       "estimated": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:HoB7MX3m0LUC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=4436541416262834014",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     },
     "/publication/ditfuse": {
-      "count": 25,
+      "count": 27,
       "estimated": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:SeFeTyx0c_EC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=5011904903705403444",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     },
     "/publication/ris-fusion": {
-      "count": 5,
+      "count": 6,
       "estimated": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:ns9cj8rnVeAC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=3857900682219048395",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     },
     "/publication/rs-opsd": {
+      "count": 7,
+      "estimated": false,
+      "url": "https://scholar.google.com/scholar?hl=en&cites=2460138856791331478",
+      "updated_at": "2026-12-18T19:59:54+00:00"
+    },
+    "/publication/rs-prune": {
       "count": 1,
       "estimated": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=NGizEIYAAAAJ&pagesize=100&citation_for_view=NGizEIYAAAAJ:70eg2SAEIzsC",
-      "updated_at": "2026-11-26T04:09:23+00:00"
+      "url": "https://scholar.google.com/scholar?hl=en&cites=16916614496172831169",
+      "updated_at": "2026-12-18T19:59:54+00:00"
     }
   }
 }

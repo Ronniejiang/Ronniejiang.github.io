@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +17,14 @@ PROFILE = "https://scholar.google.com/citations?user=NGizEIYAAAAJ&hl=en&pagesize
 
 def normalize(title):
     return "".join(c for c in unicodedata.normalize("NFKC", title).casefold() if c.isalnum())
+
+
+def cited_by_url(href):
+    # Merged versions can have multiple Scholar cluster IDs.
+    ids = parse_qs(urlparse(href).query).get("cites", [""])[0]
+    if re.fullmatch(r"[0-9]+(?:,[0-9]+)*", ids):
+        return f"https://scholar.google.com/scholar?hl=en&cites={ids}"
+    return None
 
 
 class ScholarParser(HTMLParser):
@@ -35,10 +43,11 @@ class ScholarParser(HTMLParser):
             return
         if tag == "a" and "gsc_a_at" in classes:
             self.field = "title"
-            self.row["url"] = urljoin(PROFILE, attrs.get("href", ""))
+            self.row["article"] = attrs.get("href", "")
         elif tag == "a" and "gsc_a_ac" in classes:
             self.field = "count_text"
             self.row["count_text"] = ""
+            self.row["url"] = cited_by_url(attrs.get("href", ""))
         elif "gsc_a_am" in classes:
             self.row["estimated"] = True
 
@@ -64,12 +73,14 @@ def parse_profile(html):
         title = row["title"].strip()
         key = normalize(title)
         text = row["count_text"]
-        query = parse_qs(urlparse(row.get("url", "")).query)
+        query = parse_qs(urlparse(row.get("article", "")).query)
         if not key or text is None or not query.get("citation_for_view", [""])[0].startswith("NGizEIYAAAAJ:"):
             raise ValueError("Unexpected Scholar article markup or profile")
         digits = text.strip().replace(",", "")
         if digits and not digits.isdecimal():
             raise ValueError("Unexpected Scholar citation count")
+        if digits and int(digits) and not row["url"]:
+            raise ValueError("Missing Scholar cited-by link")
         if key in result:
             raise ValueError("Duplicate Scholar title; merge duplicate articles in the profile")
         result[key] = {
@@ -92,8 +103,10 @@ def merge_counts(previous, articles, publications, updated_at):
         content = path.read_text(encoding="utf-8")
         title = re.search(r'^title: "(.+)"$', content, re.M).group(1)
         permalink = re.search(r"^permalink: (.+)$", content, re.M).group(1)
-        if normalize(title) in articles:
-            papers[permalink] = {**articles[normalize(title)], "updated_at": updated_at}
+        article = articles.get(normalize(title))
+        if article is not None:
+            if article["url"] and article["count"]:
+                papers[permalink] = {**article, "updated_at": updated_at}
         elif permalink in previous.get("papers", {}):
             # A missing row is not evidence that the paper has zero citations.
             papers[permalink] = previous["papers"][permalink]
@@ -113,8 +126,9 @@ def main():
                 raise ValueError("Unexpected cached Scholar data")
             for key, value in cached["papers"].items():
                 old = previous["papers"].get(key, {})
-                if isinstance(value.get("count"), int) and value["count"] >= 0 and value.get("updated_at", "") > old.get("updated_at", ""):
-                    previous["papers"][key] = value
+                url = cited_by_url(value.get("url", ""))
+                if url and isinstance(value.get("count"), int) and value["count"] > 0 and value.get("updated_at", "") > old.get("updated_at", ""):
+                    previous["papers"][key] = {**value, "url": url}
         except Exception as error:
             print(f"Could not restore deployed citation cache: {error}")
     result = previous

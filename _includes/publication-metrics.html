@@ -5,7 +5,7 @@
 {% endif %}
 {% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}
 {% if scholar_count %}
-<a class="publication-metric publication-card__citations" href="{{ scholar_count.url | escape }}" title="Google Scholar · Updated {{ scholar_count.updated_at | date: '%Y-%m-%d %H:%M UTC' }}{% if scholar_count.estimated %} · Estimated by Google Scholar{% endif %}">
+<a class="publication-metric publication-card__citations" href="{{ scholar_count.url | escape }}" target="_blank" rel="noopener noreferrer" title="Citing papers on Google Scholar · Updated {{ scholar_count.updated_at | date: '%Y-%m-%d %H:%M UTC' }}{% if scholar_count.estimated %} · Estimated by Google Scholar{% endif %}">
   <i class="fas fa-graduation-cap" aria-hidden="true"></i>Citations <span>{{ scholar_count.count }}{% if scholar_count.estimated %}*{% endif %}</span>
 </a>
 {% endif %}
