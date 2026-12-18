@@ -11,11 +11,12 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.url == "/" %} class="folio-home"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
+    {% if page.url == "/" %}{% include frontispiece.html %}{% endif %}
     {{ content }}
 
     <div class="page__footer">
