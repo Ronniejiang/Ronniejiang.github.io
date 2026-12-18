@@ -176,7 +176,9 @@ body {
 }
 html[data-theme=dark] .experience-logo img { filter: invert(1) hue-rotate(180deg); }
 /* Keep black diagram labels legible on the dark reading theme. */
-html[data-theme=dark] .publication-card__thumb { background: #e3dac7; }
+html[data-theme=dark] .publication-card__thumb,
+html[data-theme=dark] .publication-figure { background: #e3dac7; }
+.publication-figure { width: 100%; height: auto; }
 .publication-card__thumb img { object-fit: contain; }
 .publication-card__body h3, .experience-content h2 {
   font: 500 1.13rem/1.22 var(--display);

@@ -37,7 +37,7 @@
     });
   }
 
-  document.querySelectorAll('.publication-card__thumb img, .experience-logo img').forEach(img => {
+  document.querySelectorAll('.publication-card__thumb img, .publication-figure, .experience-logo img').forEach(img => {
     if (img.complete) clearWhite(img);
     else img.addEventListener('load', () => clearWhite(img), { once: true });
   });

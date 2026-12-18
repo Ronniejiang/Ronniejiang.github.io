@@ -5,6 +5,7 @@ category: manuscript
 research_area: image_generation
 display_order: 106
 permalink: /publication/agentic-ivif
+thumbnail: "/images/publications/agentic-ivif.webp"
 authors: "Jing Li, HaoYang Wang, <strong>Chengjie Jiang</strong>, Junyi Yan, Yu Liu†"
 tags:
   - Agentic Image Fusion
@@ -14,5 +15,7 @@ excerpt: "The agent uses Monte Carlo tree search and reuses previous search path
 ---
 
 The agent uses Monte Carlo tree search and reuses previous search paths to choose restoration and fusion tools for degraded infrared and visible images without additional training.
+
+<a href="{{ page.thumbnail | relative_url }}"><img class="publication-figure" src="{{ page.thumbnail | relative_url }}" alt="Infrared and visible image fusion using intuitive retrieval and deliberative tree search"></a>
 
 {% include publication-links.html %}
