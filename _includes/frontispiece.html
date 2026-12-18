@@ -1,7 +1,6 @@
 <header class="frontispiece">
   <div class="loggia" aria-hidden="true"></div>
   <div class="armillary" hidden>
-    <button class="orbit-zoom" type="button" aria-pressed="false" aria-label="Zoom armillary sphere"><span>Zoom in</span></button>
     <div class="orbit-plane">
       <canvas aria-hidden="true"></canvas>
       {% assign works = site.publications | sort: "display_order" %}
@@ -22,7 +21,6 @@
       {% endfor %}
     </div>
   </div>
-  <button class="motion-toggle" type="button" aria-label="Pause animation" hidden></button>
   <div class="inscription">
     <p class="imprint">CVML Lab <b>✦</b> Tsinghua University</p>
     <h1>Chengjie<br><em>Jiang</em> <span lang="zh" class="name-kai">蒋铖杰</span></h1>

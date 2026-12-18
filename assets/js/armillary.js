@@ -1,7 +1,6 @@
 (() => {
   const cover = document.querySelector('.frontispiece');
   const instrument = cover.querySelector('.armillary');
-  const button = instrument.querySelector('.orbit-zoom');
   const papers = instrument.querySelectorAll('.orbit-paper');
   const dialog = document.querySelector('.orbit-dialog');
   const canvas = instrument.querySelector('canvas');
@@ -9,11 +8,10 @@
   if (!ctx) return;
 
   const backdrop = cover.querySelector('.loggia');
-  const pause = cover.querySelector('.motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI } = Math;
   const tau = PI * 2;
-  let visible = true, enlarged = false, paused = false, frame = 0, last = 0, time = 0;
+  let visible = true, frame = 0, last = 0, time = 0;
   let hovering = false, focused = false;
   let x = 0, y = 0, targetX = 0, targetY = 0, scroll = 0;
 
@@ -64,7 +62,7 @@
     }
   }
 
-  instrument.hidden = pause.hidden = false;
+  instrument.hidden = false;
   // Fixed drawing coordinates keep the engraving sharp during CSS zoom.
   canvas.width = canvas.height = Math.min(1100, Math.ceil(620 * devicePixelRatio));
   const scale = canvas.width / 480;
@@ -108,7 +106,7 @@
     frame = 0;
     const dt = Math.min((now-last)/1000,.05);
     last = now;
-    if (!reduced.matches && (paused || dialog.open || focused || hovering)) return;
+    if (!reduced.matches && (dialog.open || focused || hovering)) return;
     if (!reduced.matches) {
       time += dt;
       x += (targetX-x)*(1-Math.exp(-5*dt));
@@ -135,14 +133,6 @@
     const box = cover.getBoundingClientRect();
     scroll = Math.min(1,Math.max(0,-box.top/box.height));
   }
-  function toggle() {
-    enlarged = !enlarged;
-    instrument.classList.toggle('enlarged',enlarged);
-    button.setAttribute('aria-pressed',String(enlarged));
-    button.querySelector('span').textContent = enlarged ? 'Zoom out' : 'Zoom in';
-    schedule();
-  }
-  button.addEventListener('click',toggle);
   for (const paper of papers) {
     paper.addEventListener('pointerenter', e => { hovering = e.pointerType === 'mouse'; });
     paper.addEventListener('pointerleave', () => { hovering = false; schedule(); });
@@ -160,13 +150,6 @@
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    pause.classList.toggle('paused',paused);
-    pause.setAttribute('aria-label',paused ? 'Resume animation' : 'Pause animation');
-    schedule();
-  });
-  button.addEventListener('keydown', e => { if (enlarged && e.key === 'Escape') toggle(); });
   window.addEventListener('scroll',measure,{passive:true});
   window.addEventListener('resize',measure);
   document.addEventListener('visibilitychange',schedule);
