@@ -116,7 +116,10 @@ body {
   border-radius: 50%;
 }
 .sidebar .author__name, .sidebar p, .sidebar li, .sidebar .author__urls a { font-family: var(--book); }
-.sidebar .author__name { font-size: 1.02rem; margin-top: 1em; }
+.sidebar .author__name { font-size: 1.02rem; margin-top: 1em; word-break: keep-all; text-wrap: balance; }
+.sidebar .author__urls li a { white-space: normal; }
+.sidebar .author__urls .author__desktop a { display: flex; align-items: baseline; }
+.sidebar .author__desktop i { flex-shrink: 0; }
 .page__title, .page__content > h1, .page__content > h2 {
   display: flex;
   align-items: center;
