@@ -1,7 +1,7 @@
 @font-face {
-  font-family: 'Jiang Calligraphy';
-  src: local('STXingkai'), local('华文行楷'), local('Xingkai SC'),
-       url('../fonts/name.ttf') format('truetype');
+  font-family: 'Jiang Kai';
+  src: local('KaiTi'), local('楷体'), local('Kaiti SC'), local('STKaiti'),
+       url('../fonts/name-kai.ttf') format('truetype');
   unicode-range: U+848B, U+94D6, U+6770;
   font-display: swap;
 }
@@ -93,7 +93,7 @@ body {
 .imprint b { color: #d6b378; margin: 0 .6em; }
 .inscription h1 { margin: 0; font: 400 clamp(80px,8.6vw,160px)/.88 var(--display); letter-spacing: -.045em; }
 .inscription h1 em { font-weight: 400; }
-.inscription h1 span { display: inline-block; font: 400 .27em 'Jiang Calligraphy', KaiTi, serif; letter-spacing: .14em; vertical-align: middle; color: #f3dfbc; }
+.inscription h1 span { display: inline-block; font: 400 .27em 'Jiang Kai', KaiTi, serif; letter-spacing: .14em; vertical-align: middle; color: #f3dfbc; }
 .flourish { display: block; width: min(300px,70%); margin: 28px 0 15px; color: #dbbe88; }
 .inscription .focus { margin: 0; font: italic clamp(20px,1.85vw,32px)/1.4 var(--display); }
 .inscription nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -124,7 +124,7 @@ body {
   border-radius: 2px;
 }
 .sidebar .author__name, .sidebar p, .sidebar li, .sidebar .author__urls a { font-family: var(--book); }
-.sidebar .author__name { font-family: 'Jiang Calligraphy', var(--book); font-size: 1.02rem; margin-top: 1em; word-break: keep-all; text-wrap: balance; }
+.sidebar .author__name { font-family: 'Jiang Kai', var(--book); font-size: 1.02rem; margin-top: 1em; word-break: keep-all; text-wrap: balance; }
 .sidebar .author__urls li a { white-space: normal; }
 .sidebar .author__urls .author__desktop a { display: flex; align-items: baseline; }
 .sidebar .author__desktop i { flex-shrink: 0; }
@@ -169,8 +169,14 @@ body {
   transform: none;
 }
 .experience-card::before { left: 4.5px; }
-.experience-logo { border-radius: 2px; border-color: var(--rule); }
-.publication-card__thumb { border-radius: 1px; border: 1px solid var(--rule); }
+.experience-logo, .publication-card__thumb, .publication-card__thumb img {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+html[data-theme=dark] .experience-logo img { filter: invert(1) hue-rotate(180deg); }
+/* Keep black diagram labels legible on the dark reading theme. */
+html[data-theme=dark] .publication-card__thumb { background: #e3dac7; }
 .publication-card__thumb img { object-fit: contain; }
 .publication-card__body h3, .experience-content h2 {
   font: 500 1.13rem/1.22 var(--display);
