@@ -146,6 +146,7 @@ body {
 }
 .page__content > p, .page__content > ul { line-height: 1.72; font-size: 1rem; }
 .page__content li::marker { color: var(--rubric); }
+.folio-home .page__content > p { max-width: none; }
 .folio-home .page__content > p:first-child::first-letter {
   font: 3.5em/.85 var(--display);
   float: left;
