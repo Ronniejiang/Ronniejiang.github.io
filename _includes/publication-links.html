@@ -1,8 +1,9 @@
 {% assign pub = include.pub | default: page %}
 {% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}
 
-{% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or scholar_count %}
+{% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or pub.publisherurl or scholar_count %}
   <p class="publication__links">
+    {% if pub.publisherurl %}<a class="btn btn--small" href="{{ pub.publisherurl }}">Publisher</a>{% endif %}
     {% if pub.paperurl %}<a class="btn btn--small" href="{{ pub.paperurl }}">Paper</a>{% endif %}
     {% if pub.projecturl %}<a class="btn btn--small" href="{{ pub.projecturl }}">Project</a>{% endif %}
     {% if pub.codeurl %}<a class="btn btn--small" href="{{ pub.codeurl }}">Code</a>{% endif %}

@@ -1,15 +1,13 @@
 {% assign pub = include.pub %}
-{% assign primary_link = pub.projecturl | default: pub.paperurl | default: pub.url %}
+{% assign primary_link = pub.projecturl | default: pub.publisherurl | default: pub.paperurl | default: pub.url %}
 {% assign compact = include.compact %}
 
 <article class="publication-card{% if compact %} publication-card--compact{% endif %}">
-  <a class="publication-card__thumb" href="{{ primary_link }}">
-    {% if pub.thumbnail %}
+  {% if pub.thumbnail %}
+    <a class="publication-card__thumb" href="{{ primary_link }}">
       <img src="{{ pub.thumbnail | relative_url }}" alt="{{ pub.title }} thumbnail">
-    {% else %}
-      <span>{{ pub.venue_label | default: pub.venue }}</span>
-    {% endif %}
-  </a>
+    </a>
+  {% endif %}
 
   <div class="publication-card__body">
     <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
@@ -18,6 +16,9 @@
       <p class="publication-card__authors">{{ pub.authors }}</p>
     {% endif %}
 
+    {% unless pub.thumbnail %}
+      <p class="publication-card__excerpt">{{ pub.excerpt }}</p>
+    {% endunless %}
     {% if compact %}
       <div class="publication-card__chips" aria-label="Publication tags">
         {% unless pub.hide_venue_badge %}
@@ -56,7 +57,7 @@
         {% endif %}
       </div>
 
-      {% if pub.excerpt %}
+      {% if pub.excerpt and pub.thumbnail %}
         <p class="publication-card__excerpt">{{ pub.excerpt }}</p>
       {% endif %}
 
@@ -70,10 +71,13 @@
     {% endif %}
 
     {% assign scholar_count = site.data.scholar_citations.papers[pub.permalink] %}
-    {% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or scholar_count %}
+    {% if pub.paperurl or pub.projecturl or pub.codeurl or pub.huggingfaceurl or pub.publisherurl or scholar_count %}
       <div class="publication-card__links">
         {% if pub.projecturl %}
           <a href="{{ pub.projecturl }}"><i class="fas fa-globe" aria-hidden="true"></i>Project</a>
+        {% endif %}
+        {% if pub.publisherurl %}
+          <a href="{{ pub.publisherurl }}">Publisher</a>
         {% endif %}
         {% if pub.paperurl %}
           <a href="{{ pub.paperurl }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>

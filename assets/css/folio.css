@@ -262,3 +262,6 @@ html:not([data-theme=dark]) .experience-logo img,
 html:not([data-theme=dark]) .publication-card__thumb img {
   mix-blend-mode: multiply;
 }
+
+.publication-card__body:only-child { grid-column: 1 / -1; }
+.publication-card__body:only-child .publication-card__excerpt { font-size: .9rem; }
