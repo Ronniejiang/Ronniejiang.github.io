@@ -194,6 +194,7 @@ html[data-theme=dark] .publication-figure { background: #e3dac7; }
 }
 .publication-card__venue, .publication-card__neutral, .publication-card__highlight {
   color: var(--rubric);
+  font-size: max(.86rem,16px);
   font-weight: bold;
 }
 .publication-card__links a, .publication__links .publication-metric {
