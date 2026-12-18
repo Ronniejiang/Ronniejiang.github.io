@@ -2,6 +2,8 @@
 title: "FGRoPE: Factorized Geometric Rotary Positional Encoding for Camera-Controlled Video Generation"
 collection: publications
 category: manuscript
+status: "Under Review"
+neutral_label: "Under Review"
 research_area: image_generation
 display_order: 9
 permalink: /publication/fgrope

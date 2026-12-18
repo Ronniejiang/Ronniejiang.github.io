@@ -2,6 +2,8 @@
 title: "On the Shoulders of Experts: Training-Free Agentic Infrared–Visible Image Fusion under Degradations"
 collection: publications
 category: manuscript
+status: "Under Review"
+neutral_label: "Under Review"
 research_area: image_generation
 display_order: 10
 permalink: /publication/agentic-ivif
