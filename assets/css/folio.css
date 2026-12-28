@@ -202,6 +202,12 @@ html:has(.orbit-dialog[open]) { overflow: hidden; }
 .inscription nav a:is(:hover,:focus-visible) { background: #77253b; color: #fff4df; box-shadow: none; }
 
 /* Reading pages */
+.blog-entry { max-width: 70ch; padding: 1.4rem 0; border-block: 1px solid var(--rule); }
+.blog-entry .blog-edition { color: var(--muted); font-size: .8rem; letter-spacing: .06em; }
+.blog-entry h2 { margin: .4em 0; padding: 0; border: 0; font: 400 clamp(26px, 2.5vw, 38px)/1.2 var(--display); }
+.archive .blog-entry h2 a { color: var(--ink); text-decoration: none; }
+.archive .blog-entry h2 a:hover, .archive .blog-read { color: var(--rubric); text-underline-offset: .25em; }
+.blog-entry p { line-height: 1.65; }
 #main { max-width: 1600px; margin: 2.5rem auto 4rem; }
 .sidebar .author__avatar img {
   width: 100%;
